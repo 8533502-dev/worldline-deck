@@ -605,3 +605,131 @@ body.shot #hud{transition:none}body.shot #hud *{transition:none}
 /* 转场时万一露出舞台底，也是中性浅灰，不是黑边 */
 #stage{background:#E9E9E6!important}
 html,body{background:#E9E9E6}
+
+/* =====================================================================
+   刊物风格（内容.json 写 "style":"editorial"）
+   世界线品牌的另一种讲法：纸面 + 发丝细线 + 点阵，像一本印刷精良的刊物。
+   规矩：英文和数字用 Jost（标志的英文字体），中文思源黑体；大字用 Medium、不加粗，小字反而要实（≥500）；
+   颜色只有墨黑 / 纸白 / 银灰，金黄只在强调和整版金页出现；不用玻璃卡片和 3D 进场，进场是平直上浮 + 细线生长。
+   ===================================================================== */
+.slide.ed{font-family:"DeckLatin","Jost","DeckSans","Source Han Sans SC","Noto Sans SC","PingFang SC",sans-serif;font-feature-settings:"lnum"}
+.slide.ed .mk{display:none}
+/* 页眉：品牌 · 章节 · 期号，下面一条墨线 */
+.ed-mast{position:absolute;left:140px;right:140px;top:50px;height:36px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:17px;letter-spacing:.22em;color:var(--fg2);z-index:2;pointer-events:none}
+.ed-b{display:flex;align-items:center;gap:14px;color:var(--fg)}
+.ed-b svg{height:20px;width:auto;display:block}
+.ed-b b{font-weight:600;letter-spacing:.32em}
+.ed-b i{font-style:normal;font-weight:500;letter-spacing:.3em;color:var(--fg3)}
+.ed-s{justify-self:center;font-weight:500;letter-spacing:.18em;color:var(--fg)}
+.ed-n{justify-self:end;font-weight:600;letter-spacing:.24em}
+.ed-rule{position:absolute;left:0;right:0;bottom:-16px;height:1px;background:var(--fg);opacity:.8}
+.slide.ed.in .ed-mast>span{animation:edfade .9s var(--ease) both;animation-delay:.05s}
+@keyframes edfade{from{opacity:0}to{opacity:1}}
+.slide.ed:not(.L-cover):not(.L-section):not(.L-end):not(.L-brand):not(.L-split):not(.full) .content{inset:178px 140px 124px 140px}
+.slide.ed .pg{font-size:17px;font-weight:600;letter-spacing:.24em;bottom:50px;color:var(--fg2)}
+/* 小标签：前面一个墨黑小方块 */
+.slide.ed .kicker{font-size:calc(20px*var(--k));letter-spacing:.24em;font-weight:600;color:var(--fg);gap:16px;margin-bottom:calc(30px*var(--k))}
+.slide.ed .kicker .ln{width:12px;height:12px;background:var(--fg);opacity:1;transform:scale(0);transform-origin:center}
+.slide.ed.in .kicker .ln{animation:edsq .7s var(--ease) both;animation-delay:var(--d,.1s)}
+@keyframes edsq{to{transform:none}}
+/* 字：大字 Medium 收紧字距，正文 400 */
+.slide.ed .hd-title{font-size:calc(64px*var(--k)*var(--fit));font-weight:500;letter-spacing:0;line-height:1.24}
+.slide.ed .hd-lead,.slide.ed .md-p,.slide.ed .cv-sub,.slide.ed .sc-sub,.slide.ed .st-sub,.slide.ed .en-s{font-weight:400}
+.slide.ed .pt-i p,.slide.ed .cd-i p,.slide.ed .sp-i p,.slide.ed .nm-n,.slide.ed .cp-s li,.slide.ed .spl-p p,.slide.ed .tm-i p{font-weight:400}
+.slide.ed .pt-i h3,.slide.ed .cd-i h3,.slide.ed .sp-i h3,.slide.ed .tm-i h3,.slide.ed .cp-s h3,.slide.ed .spl-h,.slide.ed .spl-p h4,.slide.ed .ag-i span,.slide.ed .nm-l{font-weight:500}
+/* 进场：不用 3D 翻转，平直上浮 */
+.slide.ed .rv.d3,.slide.ed .bt.d3{transform:translateY(36px);transform-origin:50% 50%}
+.slide.ed.in .rv.d3{animation-name:rv}
+.slide.ed .bt.d3.on{transform:none}
+.slide.ed .fr3{transform:translateY(50px);--rest:none}
+.slide.ed .md.tilt .fr3,.slide.ed .md-m.row .fl .fr3{--rest:none}
+.slide.ed .fr3::after{display:none}
+.slide.ed .fl{animation:none!important}
+.final.ed .rv.d3,.final.ed .bt.d3{transform:none!important}
+/* 封面：像刊物封面，大标题压在下方，底部一条墨线 + 期号 */
+.slide.ed.L-cover .content{justify-content:flex-end;inset:150px 140px 136px 140px}
+.slide.ed.L-cover .kicker{position:absolute;top:0;left:0;margin:0}
+.slide.ed .cv-title{font-size:calc(128px*var(--fit));font-weight:500;line-height:1.1;letter-spacing:-.005em;max-width:1000px}
+.slide.ed .cv-sub{margin-top:40px;font-size:calc(34px*var(--k));max-width:820px}
+.slide.ed .cv-meta{margin-top:64px;padding-top:20px;border-top:1px solid var(--fg);max-width:1000px;font-size:18px;font-weight:600;letter-spacing:.26em;color:var(--fg)}
+/* 章节：墨黑整版，右下角巨号编号 */
+.ed-ghost{position:absolute;right:110px;bottom:-150px;font-size:820px;line-height:1;font-weight:200;letter-spacing:-.05em;color:var(--fg);opacity:0;transform:translateY(90px);pointer-events:none;font-variant-numeric:tabular-nums;z-index:1}
+.ed-ghost.st-g{font-size:560px;bottom:-60px;right:120px}
+.slide.ed.in .ed-ghost{animation:edg 1.8s var(--ease) .15s both}
+@keyframes edg{to{opacity:.08;transform:none}}
+.final .ed-ghost{animation:none!important;opacity:.08!important;transform:none!important}
+.slide.ed.L-section .content{justify-content:flex-end;inset:150px 140px 150px 140px}
+.slide.ed .sc-no{font-size:22px;font-weight:600;letter-spacing:.32em;color:var(--fg2);margin-bottom:40px}
+.slide.ed .sc-no::before{content:'CHAPTER  '}
+.slide.ed .sc-title{font-size:calc(124px*var(--fit));font-weight:500;letter-spacing:-.005em;line-height:1.12;max-width:1200px}
+.slide.ed .sc-line{width:100%;margin:56px 0 0;height:1px;opacity:.6}
+.slide.ed .sc-sub{margin-top:28px;font-size:calc(32px*var(--k))}
+/* 大字观点 */
+.slide.ed .st-text{font-weight:500;letter-spacing:-.005em;line-height:1.2}
+.slide.ed .st-text.sz-xl{font-size:calc(160px*var(--fit));line-height:1.08}
+.slide.ed .st-text.sz-lg{font-size:calc(120px*var(--fit));line-height:1.12}
+/* 数据：Jost 细数字，竖向发丝线分栏，每栏上面一根短横，重点那根是金色 */
+.slide.ed .nm{gap:0}
+.slide.ed .nm-i{border-top:0;border-left:1px solid var(--line);padding:0 48px}
+.slide.ed .nm-i:first-child{border-left:0;padding-left:0}
+.slide.ed .nm-i::before{content:'';display:block;width:56px;height:6px;background:var(--fg);opacity:.85;margin-bottom:calc(40px*var(--k))}
+.slide.ed .nm-i.hl::before{background:var(--hl);opacity:1;box-shadow:inset 0 0 0 1px rgba(24,25,27,.12)}
+.slide.ed .nm-v{font-weight:300;font-size:calc(168px*var(--k)*var(--fit));letter-spacing:-.04em;font-feature-settings:"tnum","lnum"}
+.slide.ed .nm.n2 .nm-v{font-size:calc(210px*var(--k)*var(--fit))}
+.slide.ed .nm-i.hl .nm-v{color:var(--fg)}
+.slide.ed .nm-v small{letter-spacing:0}
+/* 要点 / 卡片 / 对比：去掉玻璃卡，改成墨线分栏 */
+.slide.ed .panel{background:transparent!important;border:0!important;border-top:1px solid var(--fg)!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+.slide.ed .cd-i{padding:calc(36px*var(--k)) 8px 0 0}
+.slide.ed .cd-i.hl{border-top:6px solid var(--fg)!important}
+.slide.ed .cd-ic{border-color:var(--fg)}
+.slide.ed .pt-cols .pt-i{border-top:1px solid var(--fg)}
+.slide.ed .pt-no{font-size:calc(22px*var(--k));font-weight:600;letter-spacing:.22em;color:var(--fg)}
+.slide.ed .pt-list .pt-no{font-size:calc(40px*var(--k));font-weight:300;letter-spacing:0}
+.slide.ed .cp-s{border-radius:0!important;border:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:calc(40px*var(--k)) 0 0}
+.slide.ed .cp-l{border-top:1px solid var(--line)!important}
+.slide.ed .cp-r{border-top:6px solid var(--fg)!important}
+.slide.ed .cp-lab{font-size:calc(20px*var(--k));font-weight:600;letter-spacing:.26em}
+.slide.ed .cp-r .cp-lab{color:var(--fg)}
+.slide.ed .cp-r li .ic{color:var(--fg)}
+/* 流程：方形刻度 */
+.slide.ed .sp-line{height:1px;opacity:.7}
+.slide.ed .sp-dot{width:14px;height:14px;border-radius:0;border-width:1px;margin-top:7px}
+.slide.ed .sp-no{font-size:calc(20px*var(--k));font-weight:600;letter-spacing:.22em;color:var(--fg2)}
+.slide.ed .sp-i.hl h3{box-shadow:inset 0 -.32em 0 var(--hl);display:inline}
+/* 截图：平放，细边框，不倾斜不漂浮 */
+.slide.ed .fr-browser{border-radius:4px;box-shadow:0 0 0 1px var(--line),0 40px 70px -40px rgba(24,25,27,.28)!important}
+.slide.ed .fr-browser .bar{background:#F0F0EE}
+.slide.ed .cap{font-size:18px;font-weight:600;letter-spacing:.2em;color:var(--fg2)}
+/* 目录、表格、引用、结尾、一屏两半 */
+.slide.ed .ag-i{border-top:1px solid var(--fg)}
+.slide.ed .ag-i b{font-weight:300;font-size:calc(56px*var(--k));color:var(--fg2)}
+.slide.ed .tb thead th{font-size:calc(20px*var(--k));font-weight:600;letter-spacing:.2em;color:var(--fg)}
+.slide.ed .tb .hl{background:rgba(255,236,138,.38)}
+.slide.ed .tb td{font-weight:400}
+.slide.ed .qt-m{display:none}
+.slide.ed .qt::before{content:'\201C';display:block;font-size:320px;line-height:.8;font-weight:300;color:var(--fg);opacity:.14;margin:0 0 -70px -12px}
+.slide.ed .qt-t{font-weight:500;letter-spacing:0}
+.slide.ed .qt-a{border-top:1px solid var(--fg);padding-top:24px}
+.slide.ed.L-end .content{justify-content:flex-end;inset:150px 140px 136px 140px}
+.slide.ed .en-t{font-weight:500;letter-spacing:-.005em}
+.slide.ed .en-c{border-top:1px solid var(--fg);padding-top:28px;max-width:820px}
+.slide.ed .en-c b{font-size:calc(18px*var(--k));font-weight:600;letter-spacing:.24em;color:var(--fg2)}
+.slide.ed .spl-r{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-left:1px solid var(--fg)}
+.slide.ed .spl-big{font-weight:500}
+.slide.ed .spl-p{border-top:1px solid var(--fg)}
+.slide.ed .spl-p b{font-weight:300}
+/* 金页：整版金黄，墨黑字（一套最多一两页，放最想让人记住的那句话） */
+.slide.ed-gold{--fg:#18191B;--fg2:rgba(24,25,27,.74);--fg3:rgba(24,25,27,.5);--line:rgba(24,25,27,.24);--bgc:#FFEC8A;--scr:255,236,138;--hlc:#18191B}
+.slide.ed-gold em{background:linear-gradient(transparent 86%,#18191B 86%,#18191B 93%,transparent 93%)!important;color:inherit}
+.slide.ed.tone-dark em{color:var(--hl)}
+/* 刊物风格修正：截图 / 总览里页眉直接显示；封面署名跟在副标题下面；投屏小字不小于 22px；金页强调改成墨黑反白块 */
+.final .ed-mast>span{animation:none!important;opacity:1!important}
+.slide.ed .cv-meta{position:static!important;left:auto;right:auto;bottom:auto}
+.slide.ed .sp-no,.slide.ed .kicker,.slide.ed .cp-lab,.slide.ed .tb thead th,.slide.ed .en-c b,.slide.ed .pt-no{font-size:calc(22px*var(--k))}
+.slide.ed-gold em{background:#18191B!important;color:#FFEC8A!important;--fg:#FFEC8A;padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.slide.ed .cv-meta{font-size:22px}
+.slide.ed-gold em{background-color:transparent!important;background-image:linear-gradient(#18191B,#18191B)!important;color:#FFEC8A!important;-webkit-text-fill-color:#FFEC8A;--fg:#FFEC8A}
+/* 数据重点：数字下半截垫金色荧光笔，栏头短横加长 */
+.slide.ed .nm-i.hl::before{background:var(--fg);width:120px;box-shadow:none}
+.slide.ed .nm-i.hl .nm-v .cnt{background:linear-gradient(transparent 60%,#FFEC8A 60%,#FFEC8A 88%,transparent 88%)}

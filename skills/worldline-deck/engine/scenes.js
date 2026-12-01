@@ -762,6 +762,37 @@ vec3 scene(vec2 uv, vec2 fc){
   return c;
 }`};
 
+/* 版面（刊物风格）：纸面上一层细点阵，点的大小随一道很慢的波起伏，像印刷网点在呼吸；每 8 格一条发丝网格线。
+   uP.x 点阵强度，uP.y 遮罩（1 = 把点阵推到右下角、让出左上的文字区），uP.w 0 纸白 / 2 金黄整版。深色页自动变墨黑底白点。 */
+S.folio = { name:'版面', tone:'theme', busy:.02, src:`
+vec3 scene(vec2 uv, vec2 fc){
+  float L=uLight, G=step(1.5,uP.w);
+  vec3 gold=pow(vec3(1.,.925,.541),vec3(2.2));
+  vec3 base=mix(uInk*1.18+vec3(.003), uPaper*.985, L);
+  base=mix(base,gold,G);
+  vec3 dc=mix(vec3(.92), uInk, max(L,G));
+  float k=uRes.y/1080.;
+  float cell=30.*k;
+  vec2 g=fc/cell; vec2 id=floor(g); vec2 f=fract(g)-.5;
+  vec2 q=id*cell/uRes.y;
+  float w=fbm3(q*1.3+vec2(uT*.025,-uT*.018)+uB*.3);
+  float wave=.5+.5*sin((q.x*.9-q.y*.55)*4.4-uT*.32);
+  float m=clamp(w*.8+wave*.55-.45,0.,1.);
+  vec2 pq=fc/uRes;
+  float reg=mix(1.,smoothstep(.30,.98,pq.x+.25*(1.-pq.y))*.9+.1,uP.y);
+  float r=mix(.05,.19,m*m);
+  float px=.75/cell;
+  float dt=smoothstep(r+px,r-px,length(f));
+  float a=dt*uP.x*reg*mix(.07,.26,m)*mix(1.,.9,G);
+  vec3 c=mix(base,dc,a);
+  /* 发丝网格：每 8 格一条，很淡，只在点阵出现的区域 */
+  vec2 gl=abs(fract(g/8.+.5/8.)-.5)*8.*cell;
+  float ln=max(smoothstep(.9*k,0.,gl.x),smoothstep(.9*k,0.,gl.y));
+  c=mix(c,dc,ln*.05*uP.x*reg);
+  c*=.992+.016*fbm3(uv*1.1+uT*.01);
+  return c;
+}`};
+
 /* 纯色：不放动态背景，字最清楚 */
 S.plain = { name:'纯色', tone:'theme', busy:0, plain:true, src:'' };
 

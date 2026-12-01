@@ -1,0 +1,129 @@
+{
+  "title": "世界线 · 刊物风格示例",
+  "style": "editorial",
+  "issue": "VOL.01 · 2026.12",
+  "brand": "worldline",
+  "accent": "#FFEC8A",
+  "slides": [
+    {
+      "layout": "brand",
+      "notes": "开场放品牌片头，等 logo 走完再翻。"
+    },
+    {
+      "layout": "cover",
+      "kicker": "刊物风格 · 示例",
+      "title": "同一份内容，\n换一种**讲法**",
+      "subtitle": "纸面、细线、点阵，安静而有分寸",
+      "meta": "世界线工作室 · 2026.12"
+    },
+    {
+      "layout": "statement",
+      "tone": "gold",
+      "align": "left",
+      "text": [
+        "好的分享，",
+        "让人**愿意听完**。"
+      ],
+      "notes": [
+        "第一拍：先停一下。",
+        "第二拍：点下一步换成后半句。"
+      ]
+    },
+    {
+      "layout": "section",
+      "no": "01",
+      "title": "排版的三条规矩",
+      "subtitle": "大字要轻，小字要实，线比卡片更干净"
+    },
+    {
+      "layout": "points",
+      "title": "一页只讲一件事",
+      "items": [
+        { "title": "大字要轻", "desc": "大标题用 Medium，字距收紧，不靠加粗撑场面" },
+        { "title": "小字要实", "desc": "说明文字不小于 22px，字重不低于 500" },
+        { "title": "线代替卡片", "desc": "一根墨线分栏，比玻璃卡片更像印刷品" }
+      ],
+      "step": true
+    },
+    {
+      "layout": "compare",
+      "title": "同一页内容，两种气质",
+      "left": {
+        "label": "电影",
+        "title": "镜头在世界里移动",
+        "items": [
+          "每章一个 3D 世界",
+          "适合路演、发布会",
+          "要的是震撼"
+        ]
+      },
+      "right": {
+        "label": "刊物",
+        "title": "像翻一本刊物",
+        "items": [
+          "纸面、细线、点阵",
+          "适合分享、方法论、方案",
+          "要的是克制和专业"
+        ]
+      }
+    },
+    {
+      "layout": "section",
+      "no": "02",
+      "title": "数字要会说话",
+      "subtitle": "一页最多一个重点"
+    },
+    {
+      "layout": "numbers",
+      "title": "开箱就有",
+      "items": [
+        { "value": "2", "label": "种风格", "note": "电影 / 刊物，一个字段切换" },
+        { "value": "19", "label": "种版式", "note": "封面、数据、对比、流程、表格……" },
+        { "value": "3 秒", "label": "打包一套", "note": "不用另外渲染视频", "hl": true }
+      ],
+      "source": "示例数据"
+    },
+    {
+      "layout": "steps",
+      "title": "四步出一套 PPT",
+      "items": [
+        { "no": "01", "title": "写内容", "desc": "跟 AI 说讲什么，它写成 内容.json" },
+        { "no": "02", "title": "打包", "desc": "一条命令变成一个 HTML" },
+        { "no": "03", "title": "自检", "desc": "逐页截图，查出画、字太小" },
+        { "no": "04", "title": "放映", "desc": "双击打开，按 F 全屏", "hl": true }
+      ],
+      "step": "dim"
+    },
+    {
+      "layout": "table",
+      "title": "什么时候用哪种",
+      "columns": ["", "电影", "刊物"],
+      "hl": 2,
+      "rows": [
+        ["投资人路演", "✓", "✗"],
+        ["行业分享", "✗", "✓"],
+        ["客户方案", "✓", "✓"],
+        ["年度总结", "✗", "✓"]
+      ]
+    },
+    {
+      "layout": "quote",
+      "text": "企业还是那家企业，人还是那个人，进了 AI 的世界，**意义整个翻过来**。",
+      "author": "世界线标志手册",
+      "role": "品牌理念"
+    },
+    {
+      "layout": "end",
+      "title": "谢谢",
+      "subtitle": "世界线工作室",
+      "contact": [
+        { "label": "微信", "value": "【填你的微信号】" },
+        { "label": "邮箱", "value": "【填你的邮箱】" }
+      ]
+    },
+    {
+      "layout": "brand",
+      "text": "线没有变，变的是世界"
+    }
+  ]
+}

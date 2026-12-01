@@ -1,14 +1,29 @@
 # 世界线路演 PPT · worldline-deck
 
-**一个 Skill：把内容写成一份 JSON，几秒钟打包成一个电影感的网页 PPT。**
+**一个 Skill：把内容写成一份 JSON，几秒钟打包成一个网页 PPT。两种风格，一个字段切换：电影感，或者刊物感。**
 
 背景是浏览器里实时渲染的 3D 场景，翻页像镜头在世界里移动；内容按路演的规矩排版，坐在最后一排也看得清。整套 PPT 就是一个 HTML 文件，断网也能放。
 
-**在线看示例（30 页，按 → 翻页）→ https://8533502-dev.github.io/worldline-deck/**
+**在线看示例（按 → 翻页）**
+
+- 电影风格（30 页）→ https://8533502-dev.github.io/worldline-deck/
+- 刊物风格（13 页）→ https://8533502-dev.github.io/worldline-deck/editorial.html
 
 ![封面：3D 金属标志 + 大标题](.github/media/cover.jpg)
 
 ![翻页转场：黑白圆开合、穿越、撕纸、百叶、镜头移动、光带](.github/media/transitions.gif)
+
+## 两种风格
+
+| | 电影（默认） | 刊物 `"style": "editorial"` |
+| --- | --- | --- |
+| 画面 | 每章一个 3D 世界，镜头一直在动 | 纸面 + 发丝细线 + 会呼吸的细点阵 |
+| 字 | 大字加粗，压在场景上 | 中文思源黑体 + 英文数字 Jost；大字不加粗、字距收紧，小字反而实 |
+| 版面 | 玻璃卡片、3D 进场 | 墨线分栏、刊物页眉、墨黑章节页 + 巨号编号、金黄整版页 |
+| 转场 | 镜头移动、黑白圆、穿越、撕纸…… | 细线扫过翻页、墨黑整版推进 |
+| 适合 | 路演、发布会 | 分享、方法论、客户方案、年度总结 |
+
+![刊物风格：封面、金页、章节页、数据、对比、表格](.github/media/editorial.jpg)
 
 ## 它和普通 PPT 的区别
 
@@ -60,6 +75,7 @@ mkdir -p ~/.claude/skills && cp -R worldline-deck/skills/worldline-deck ~/.claud
 - 「帮我做一个产品路演 PPT，讲给投资人听，15 分钟」
 - 「把这份方案做成能讲的 PPT」
 - 「做一套电影感的发布会 PPT」
+- 「做一个杂志风 / 刊物风的分享 PPT」
 
 它会先问清楚讲给谁听、讲多久、最想让台下记住哪一句话，再列出大纲给你看。你点头后，它写内容、打包、逐页截图自检，最后打开给你看。
 
@@ -69,6 +85,7 @@ mkdir -p ~/.claude/skills && cp -R worldline-deck/skills/worldline-deck ~/.claud
 cd skills/worldline-deck
 python3 scripts/build.py examples/示例-路演.json      # 打包成 examples/示例-路演.html
 python3 scripts/check.py examples/示例-路演.html      # 排版自检 + 每页截图，加 --pdf 出 PDF
+python3 scripts/build.py examples/示例-刊物.json      # 刊物风格示例
 ```
 
 - 需要 Python 3；自检和截图需要 Google Chrome。
@@ -91,6 +108,6 @@ python3 scripts/check.py examples/示例-路演.html      # 排版自检 + 每�
 
 ## 授权
 
-代码用 MIT 协议。世界线的标志、3D 渲染和样机图归世界线工作室所有，只能用来运行和演示本项目，详见 [LICENSE](LICENSE)。
+代码用 MIT 协议。刊物风格的英文字体 Jost 是 SIL OFL 1.1，随附在 `assets/fonts/`。世界线的标志、3D 渲染和样机图归世界线工作室所有，只能用来运行和演示本项目，详见 [LICENSE](LICENSE)。
 
 作者：阿宁Neo · 世界线 WORLDLINE 工作室。

@@ -6,6 +6,8 @@ const D = window.DECK_DATA || {slides:[]};
 const ASSETS = window.DECK_ASSETS || {};
 const SVG = window.DECK_SVG || {};
 const ICONS = window.DECK_ICONS || {};
+/* 风格：默认「电影」（3D 世界、镜头移动）；"style":"editorial" 是「刊物」：纸面 + 细线网格 + 点阵，大字细、小字实，英文数字用 Jost，翻页像翻刊物 */
+const ED = D.style === 'editorial';
 const {HEAD, TAIL, S: SC} = window.DECK_SCENES;
 const Q = new URLSearchParams(location.search);
 const MODE = Q.has('audit') ? 'audit' : Q.has('shot') ? 'shot' : location.hash === '#presenter' ? 'presenter' : 'show';
@@ -70,7 +72,7 @@ function countUp(el) {
 /* ---------- 版式 ---------- */
 let secNo = 0, lastSection = '';
 const head = (s, cls = '') => {
-  const k = s.kicker === false ? '' : (s.kicker || (D.autoKicker !== false ? lastSection : ''));
+  const k = s.kicker === false ? '' : (s.kicker || (D.autoKicker !== false && !ED ? lastSection : ''));
   if (!k && !s.title && !s.lead) return '';
   return `<header class="hd ${cls}">${k ? `<div class="kicker rv" style="--d:.1s"><i class="ln" style="--d:.1s"></i><span>${md(k)}</span></div>` : ''}${s.title ? `<h2 class="hd-title chars fit" data-lines="${s.titleLines || 2}">${md(s.title)}</h2>` : ''}${s.lead ? `<p class="hd-lead rv" style="--d:.45s">${md(s.lead)}</p>` : ''}</header>`;
 };
@@ -242,7 +244,7 @@ const LOGO = window.DECK_LOGO;
 const L3D = window.DECK_L3D;
 const L3D_K = 4, L3D_FILL = .6745;
 const LOCK_W = window.DECK_LOGO_A ? window.DECK_LOGO_A.WX + window.DECK_LOGO_A.W + 50 : 278.1;   /* 横版组合总宽（图形高 100）*/   /* 标志高 100 = 400px；视频画面里标志占 67.45% */
-const useL3D = s => !!(L3D && D.brand !== false && s.logo3d !== false && ['brand', 'cover', 'section', 'end'].includes(s.layout) && !(s.layout === 'brand' && s.kind));
+const useL3D = s => !!(L3D && D.brand !== false && s.logo3d !== false && (ED ? ['brand', 'cover', 'end'] : ['brand', 'cover', 'section', 'end']).includes(s.layout) && !(s.layout === 'brand' && s.kind));
 const l3dPos = layout => {
   if (layout === 'brand') { const gx = 960 - (LOCK_W / 2 - 50) * L3D_K; return {size: Math.round(100 * L3D_K / L3D_FILL), cx: `calc(50% + ${(gx - 960).toFixed(1)}px)`, cy: 540, ux: (gx - 960) / 1080 - .47}; }
   if (layout === 'cover') return {size: 780, cx: 'calc(100% - 480px)', cy: 540, ux: (960 - 480) / 1080 - .47};
@@ -303,7 +305,7 @@ function brandDraw(el, t) {
 /* 默认亮色；"mode":"dark" 才整套深色 */
 const MODE_TONE = D.mode === 'dark' ? 'dark' : 'light';
 const LIGHT = MODE_TONE === 'light';
-const DEF_SCENE = Object.assign({brand: 'emblem', banner: 'plain', cover: 'emblem', section: 'emblem', end: 'emblem', statement: D.journey !== false ? 'world' : LIGHT ? 'sky' : 'ink', quote: D.journey !== false ? 'world' : LIGHT ? 'sky' : 'ink', content: D.journey !== false ? 'world' : LIGHT ? 'paper' : 'ink'}, D.scenes || {});
+const DEF_SCENE = ED ? Object.assign({brand: 'folio', cover: 'folio', section: 'folio', end: 'folio', banner: 'folio', content: 'folio'}, D.scenes || {}) : Object.assign({brand: 'emblem', banner: 'plain', cover: 'emblem', section: 'emblem', end: 'emblem', statement: D.journey !== false ? 'world' : LIGHT ? 'sky' : 'ink', quote: D.journey !== false ? 'world' : LIGHT ? 'sky' : 'ink', content: D.journey !== false ? 'world' : LIGHT ? 'paper' : 'ink'}, D.scenes || {});
 let skyK = 0;   /* 连续世界：第几个天空页 */
 /* 每章一个世界：晨海 → 晴空 → 金沙 → 夜空 循环；"worlds":[1,0,2,3] 可改顺序，单页 "world":2 可指定 */
 const WORLDS = (D.worlds || [0, 1, 2, 3]).map(Number);
@@ -314,12 +316,15 @@ const DENSE = new Set(['points', 'numbers', 'compare', 'media', 'steps', 'cards'
 function sceneOf(s) {
   if (s.layout === 'media' && s.frame === 'full') return 'plain';
   if (s.layout === 'brand' && s.kind && !s.scene) return 'plain';
-  if (useL3D(s) && !s.scene) return 'studio';
+  if (useL3D(s) && !s.scene) return ED ? 'folio' : 'studio';
+  if (ED && s.layout === 'media' && s.frame === 'full') return 'plain';
   const n = s.scene || DEF_SCENE[s.layout] || DEF_SCENE.content;
   return SC[n] ? n : 'ink';
 }
 function toneOf(s, sc) {
+  if (s.tone === 'gold') return 'light';
   if (s.tone) return s.tone;
+  if (ED && s.layout === 'section') return 'dark';
   if (sc === 'sky' && s.palette === 'night') return 'dark';
   if (sc === 'world') return [0, 3].includes(worldOf(s)) ? 'dark' : 'light';
   const t = SC[sc].tone;
@@ -343,7 +348,7 @@ function buildSlide(s, i) {
   const scene = sceneOf(s), tone = toneOf(s, scene);
   const el = document.createElement('section');
   const layout = L[s.layout] ? s.layout : 'statement';
-  el.className = `slide L-${layout} tone-${tone} ${scene === 'world' ? 'w-world' : ''} ${s.align === 'center' && layout === 'cover' ? 'ct' : ''} ${s.layout === 'media' && s.frame === 'full' ? 'full' : ''} ${s.chrome === false ? 'nochrome' : ''} ${s.step === 'dim' ? 'dimmed' : ''} ${s.fit === 'contain' ? 'fit-contain' : ''} ${layout === 'numbers' && (s.style === 'rows' || (s.items || []).length >= 5) ? 'rows' : ''}`;
+  el.className = `slide L-${layout} tone-${tone} ${ED ? 'ed' : ''} ${s.tone === 'gold' ? 'ed-gold' : ''} ${scene === 'world' ? 'w-world' : ''} ${s.align === 'center' && layout === 'cover' ? 'ct' : ''} ${s.layout === 'media' && s.frame === 'full' ? 'full' : ''} ${s.chrome === false ? 'nochrome' : ''} ${s.step === 'dim' ? 'dimmed' : ''} ${s.fit === 'contain' ? 'fit-contain' : ''} ${layout === 'numbers' && (s.style === 'rows' || (s.items || []).length >= 5) ? 'rows' : ''}`;
   const busy = SC[scene].busy;
   let scrim = '';
   const a = s.scrim != null ? +s.scrim : null;
@@ -360,7 +365,11 @@ function buildSlide(s, i) {
   const mkSvg = logo('mark-m') || logo('mark');
   const mk = mkSvg || D.footer ? `<div class="mk">${mkSvg}${D.footer ? `<span>${esc(D.footer)}</span>` : ''}</div>` : '';
   const monu = ['sky'].includes(sceneOf(s)) && L3D && D.monument !== false && s.monument !== false && !DENSE.has(L[s.layout] ? s.layout : 'statement');
-  el.innerHTML = `<div class="bg">${bgExtra}${monu ? `<img class="monu ${DENSE.has(layout) ? 'dim' : ''}" src="${L3D.still}" alt="">` : ''}<div class="scrim" style="background:${scrim}"></div></div>${useL3D(s) ? l3dHTML(layout) : ''}<div class="content">${L[layout](s)}</div>${pg}${mk}`;
+  /* 刊物页眉：左边品牌，中间章节，右边期号；章节页、封面、结尾、品牌页不放 */
+  const mast = ED && !['brand', 'cover', 'section', 'end'].includes(layout) && s.chrome !== false && !(layout === 'media' && s.frame === 'full')
+    ? `<div class="ed-mast"><span class="ed-b">${logo('mark-s') || ''}<b>WORLDLINE</b><i>世界线</i></span><span class="ed-s">${esc(s.section || lastSection)}</span><span class="ed-n">${esc(D.issue || '')}</span><i class="ed-rule ln" style="--d:.05s"></i></div>` : '';
+  const ghost = ED && layout === 'section' ? `<div class="ed-ghost">${esc(s.no || pad2(secNo))}</div>` : ED && layout === 'statement' && s.ghost ? `<div class="ed-ghost st-g">${esc(s.ghost)}</div>` : '';
+  el.innerHTML = `<div class="bg">${bgExtra}${monu ? `<img class="monu ${DENSE.has(layout) ? 'dim' : ''}" src="${L3D.still}" alt="">` : ''}<div class="scrim" style="background:${scrim}"></div></div>${useL3D(s) ? l3dHTML(layout) : ''}${ghost}${mast}<div class="content">${L[layout](s)}</div>${pg}${mk}`;
   let ci = 0;
   for (const c of $$('.chars', el)) splitChars(c);
   const maxBeat = Math.max(0, ...$$('[data-beat]', el).map(e => +e.dataset.beat), ...$$('[data-swap]', el).map(e => +e.dataset.swap));
@@ -372,6 +381,7 @@ function buildSlide(s, i) {
     scene === 'emblem' ? (layout === 'brand' && brand3D(s) ? [-.7506, .02, .4361, 1] : big ? [.06, .1, .82, 0] : [0, 0, 1, 0]) :
     scene === 'studio' ? (useL3D(s) ? [+l3dPos(layout).ux.toFixed(4), (540 - l3dPos(layout).cy) / 1080 + .02, 1, 0] : [0, 0, 1, 0]) :
     scene === 'road' ? [0, 0, 1, s.palette === 'spectrum' ? 1 : 0] :
+    scene === 'folio' ? (() => { const hero = ['brand', 'cover', 'section', 'end', 'statement', 'quote'].includes(layout); return [hero ? 1 : .5, layout === 'section' ? 0 : hero ? .55 : 1, 0, s.tone === 'gold' ? 2 : 0]; })() :
     scene === 'world' ? (() => { const w = worldOf(s); if (w !== lastWorld) { worldK = 0; lastWorld = w; } const k = worldK++; return [+(.25 * Math.sin(k * 1.37)).toFixed(3), 0, +(k * 6).toFixed(2), w]; })() :
     scene === 'sky' ? (() => { const k = skyK++; const pal = s.palette === 'sunset' ? 1 : s.palette === 'night' ? 2 : s.palette === 'day' ? 0 : Math.min(.75, Math.max(0, (i / Math.max(1, N - 1) - .35) * 1.1)); return [+(.22 * Math.sin(k * 1.37)).toFixed(3), 0, +(k * 7).toFixed(2), +pal.toFixed(3)]; })() : [0, 0, 1, 0]);
   META[i] = {s, scene, tone, light: tone === 'light' ? 1 : 0, maxBeat, gl: !SC[scene].plain, sp};
@@ -753,6 +763,28 @@ TR.push = (A, B, x) => {
   x.anim(B, [{transform: `translateX(${100 * d}%)`, boxShadow: '0 0 90px rgba(0,0,0,.18)'}, {transform: 'translateX(0%)', boxShadow: '0 0 0 rgba(0,0,0,0)'}], {duration: 1150, easing: 'cubic-bezier(.75,0,.2,1)', fill: 'both'});
   x.mid(500);
 };
+/* 刊物：一条细线从右往左扫过，线后面就是下一页；上一页的字轻轻往左让开。像翻过一页刊物 */
+TR.rule = (A, B, x) => {
+  const d = x.dir, dur = 1150, ease = 'cubic-bezier(.7,0,.2,1)';
+  B.style.zIndex = 4;
+  const bar = x.div({left: '0', width: '2px', right: 'auto', background: '#fff', mixBlendMode: 'difference', zIndex: 6});
+  x.anim(bar, [{transform: `translateX(${d > 0 ? W : 0}px)`, opacity: 0}, {opacity: 1, offset: .08}, {opacity: 1, offset: .92}, {transform: `translateX(${d > 0 ? 0 : W}px)`, opacity: 0}], {duration: dur, easing: ease});
+  x.anim(B, [{clipPath: d > 0 ? `inset(0px 0px 0px ${W}px)` : `inset(0px ${W}px 0px 0px)`}, {clipPath: 'inset(0px 0px 0px 0px)'}], {duration: dur, easing: ease});
+  const ca = $('.content', A);
+  if (ca) x.anim(ca, [{transform: 'translateX(0px)', opacity: 1}, {transform: `translateX(${-90 * d}px)`, opacity: 0}], {duration: 800, easing: 'cubic-bezier(.5,0,.75,0)'});
+  x.mid(260);
+};
+/* 刊物：墨黑整版从右边推进来盖住，再往左退开露出下一页（章节页用，和墨黑章节页同色就像直接翻到黑页） */
+TR.panel = (A, B, x) => {
+  const d = x.dir;
+  const p = x.div({background: B.classList.contains('ed-gold') ? '#FFEC8A' : '#18191B', zIndex: 6});
+  const edge = x.div({left: 'auto', right: 'auto', width: '6px', background: '#FFEC8A', zIndex: 7});
+  const ease = 'cubic-bezier(.76,0,.24,1)';
+  x.anim(p, [{transform: `translateX(${100 * d}%)`}, {transform: 'translateX(0%)', offset: .45}, {transform: 'translateX(0%)', offset: .55}, {transform: `translateX(${-100 * d}%)`}], {duration: 1500, easing: ease});
+  x.anim(B, [{opacity: 0}, {opacity: 0, offset: .46}, {opacity: 1, offset: .47}, {opacity: 1}], {duration: 1500});
+  x.anim(edge, [{transform: `translateX(${d > 0 ? W : -6}px)`}, {transform: `translateX(${d > 0 ? 0 : W - 6}px)`, offset: .45}, {transform: `translateX(${d > 0 ? 0 : W - 6}px)`, opacity: 0, offset: .46}, {opacity: 0}], {duration: 1500, easing: ease});
+  x.mid(700);
+};
 TR.daybreak = (A, B, x) => {
   const w = x.div({background: '#FAFAF9', zIndex: 6});
   x.anim(w, [{opacity: 0}, {opacity: 1, offset: .42}, {opacity: 1, offset: .5}, {opacity: 0}], {duration: 1700, easing: 'ease-in-out', fill: 'both'});
@@ -765,8 +797,19 @@ TR.daybreak = (A, B, x) => {
 const AUTO = ['fade', 'line', 'push', 'gallery', 'fade', 'pan'];
 const sameBg = (a, b) => a >= 0 && META[a].gl && META[a].scene === META[b].scene && META[a].tone === META[b].tone && META[a].sp.join() === META[b].sp.join() && META[b].s.layout !== 'brand';
 const canMorph = (a, b) => a >= 0 && META[a].gl && META[a].scene === META[b].scene && !sameBg(a, b) && META[b].s.layout !== 'brand' && (META[a].scene !== 'world' || META[a].sp[3] === META[b].sp[3]);
+const AUTO_ED = ['rule', 'content', 'rule', 'fade'];
 function pickTransition(from, to, dir) {
   const s = META[to].s, same = sameBg(from, to);
+  if (ED) {
+    if (dir < 0) return same ? 'content' : 'fade';
+    if (s.transition && s.transition !== 'auto' && TR[s.transition]) return s.transition;
+    if (s.layout === 'cover' && META[from] && META[from].s.layout === 'brand') return 'morph';
+    if (s.layout === 'brand') return 'circle';
+    if (s.layout === 'section' || s.tone === 'gold' || (META[from] && (META[from].s.layout === 'section' || META[from].s.tone === 'gold'))) return 'panel';
+    if (s.layout === 'end' || s.layout === 'cover') return 'fade';
+    if (s.layout === 'statement' || s.layout === 'quote' || s.layout === 'numbers') return 'fade';
+    return AUTO_ED[to % AUTO_ED.length];
+  }
   if (dir < 0) { const t = s.transition || D.transition; return same ? 'content' : canMorph(from, to) ? 'morph' : (t === 'push' || t === 'fold' || t === 'line' || t === 'pan' || t === 'gallery') ? t : 'fade'; }
   if (s.transition && s.transition !== 'auto' && TR[s.transition]) return s.transition;
   if (D.transition && D.transition !== 'auto' && TR[D.transition]) return same && D.transition !== 'cut' ? 'content' : D.transition;
@@ -842,7 +885,7 @@ function next() { if (cur < 0) return; if (ELS[cur]._beat < META[cur].maxBeat) s
 function prev() { if (cur < 0) return; if (ELS[cur]._beat > 0) setBeat(cur, ELS[cur]._beat - 1); else if (cur > 0) go(cur - 1, {dir: -1, beat: META[cur - 1].maxBeat}); }
 function hudSync() {
   if (cur < 0) return;
-  const m = META[cur], L = m.s.layout, show = D.hud !== false && !['brand', 'cover', 'end'].includes(L) && m.s.chrome !== false;
+  const m = META[cur], L = m.s.layout, show = D.hud !== false && !ED && !['brand', 'cover', 'end'].includes(L) && m.s.chrome !== false;
   hud.className = `${show ? 'on' : ''} ${m.tone === 'dark' ? 'dk' : ''}`;
   const p = N > 1 ? cur / (N - 1) : 0;
   hud.style.setProperty('--p', p.toFixed(4));

@@ -98,6 +98,22 @@ def build_fonts(chars: str):
     return '\n'.join(out)
 
 
+def build_latin(chars: str):
+    """刊物风格：英文、数字用 Jost（世界线标志的英文字体，OFL），可变字重 100–900，只留用到的拉丁字符。"""
+    f = SKILL / 'assets' / 'fonts' / 'Jost-Variable.ttf'
+    if not HAVE_FT or not f.exists():
+        return ''
+    from fontTools import subset
+    from io import BytesIO
+    from fontTools.ttLib import TTFont
+    lat = ''.join(sorted({c for c in chars if ord(c) < 0x2000}))
+    opts = subset.Options(); opts.flavor = 'woff2'; opts.layout_features = ['kern', 'liga', 'tnum', 'lnum']; opts.name_IDs = []; opts.hinting = False
+    font = TTFont(str(f)); ss = subset.Subsetter(options=opts); ss.populate(text=lat); ss.subset(font)
+    buf = BytesIO(); font.flavor = 'woff2'; font.save(buf)
+    b64 = base64.b64encode(buf.getvalue()).decode()
+    return f"@font-face{{font-family:'DeckLatin';font-weight:100 900;font-style:normal;font-display:block;src:url(data:font/woff2;base64,{b64}) format('woff2')}}"
+
+
 def js_json(o):
     return json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
 
@@ -170,6 +186,8 @@ def main():
     if not a.no_font:
         chars = ''.join(walk_strings(deck)) + UI_TEXT + ''.join(chr(c) for c in range(32, 127))
         fonts = build_fonts(chars)
+        if deck.get('style') == 'editorial':
+            fonts += '\n' + build_latin(chars)
 
     tpl = (ENGINE / 'template.html').read_text(encoding='utf-8')
     rep = {
