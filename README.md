@@ -9,9 +9,9 @@
 - 电影风格（30 页）→ https://8533502-dev.github.io/worldline-deck/
 - 刊物风格（13 页）→ https://8533502-dev.github.io/worldline-deck/editorial.html
 
-![封面：3D 金属标志 + 大标题](.github/media/cover.jpg)
+![同一份 JSON，两种风格：左边电影（3D 世界），右边刊物（纸面点阵、墨线分栏、金页）](.github/media/cover.jpg)
 
-![翻页转场：黑白圆开合、穿越、撕纸、百叶、镜头移动、光带](.github/media/transitions.gif)
+![翻页转场。电影风格：黑白圆开合、穿越、撕纸、百叶、镜头移动、光带；刊物风格：墨黑整版推进、细线扫过翻页](.github/media/transitions.gif)
 
 ## 两种风格
 
