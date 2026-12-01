@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+skills/worldline-deck/examples/*.html
+skills/worldline-deck/examples/*.pdf
+skills/worldline-deck/examples/*_检查/
+skills/worldline-deck/examples/*_转场预览/

@@ -1,0 +1,480 @@
+{
+  "title": "世界线 · 路演 PPT 示例",
+  "mode": "light",
+  "brand": "worldline",
+  "accent": "#FFEC8A",
+  "slides": [
+    {
+      "layout": "brand",
+      "notes": "开场先放品牌片头，等 logo 走完、停一秒，再翻到封面。"
+    },
+    {
+      "layout": "cover",
+      "kicker": "产品路演 · 示例",
+      "title": "线没有变，\n变的是**世界**",
+      "subtitle": "电影感的背景和转场，\n内容按版式排好",
+      "meta": "世界线工作室 · 2026.12",
+      "notes": "开场先停两秒，等背景里那条线走进圆里，再开口。"
+    },
+    {
+      "layout": "agenda",
+      "items": [
+        {
+          "title": "为什么要重做 PPT",
+          "desc": "台下记住的是什么"
+        },
+        {
+          "title": "它能做什么",
+          "desc": "场景、版式、转场"
+        },
+        {
+          "title": "怎么用",
+          "desc": "写内容 → 打包 → 自检 → 放映"
+        },
+        {
+          "title": "团队与合作"
+        }
+      ]
+    },
+    {
+      "layout": "section",
+      "title": "为什么要重做 PPT",
+      "subtitle": "路演不是念文档，是让人记住一件事"
+    },
+    {
+      "layout": "statement",
+      "text": [
+        "台下的人，最后只记得**一句话**。",
+        "和**一个画面**。"
+      ],
+      "notes": [
+        "第一拍：先说一句话。",
+        "第二拍：点下一步，字换掉，背景里的镜头会往上抬一点。"
+      ],
+      "align": "left"
+    },
+    {
+      "layout": "compare",
+      "title": "以前的 PPT 和这一套",
+      "left": {
+        "label": "以前",
+        "title": "模板 PPT",
+        "items": [
+          "白底黑字加图标，看十页就困",
+          "动画只有飞入、淡入",
+          "字多了就挤，换台电脑字体就乱"
+        ]
+      },
+      "right": {
+        "label": "现在",
+        "title": "世界线路演 PPT",
+        "items": [
+          "每页背景都是实时渲染的画面",
+          "撕纸、折页、圆形开合等 10 种转场",
+          "按版式自动排版，字多了自动缩小",
+          "单个文件，断网也能放"
+        ]
+      },
+      "step": true,
+      "transition": "tear"
+    },
+    {
+      "layout": "split",
+      "big": "一页只讲\n**一件事**",
+      "title": "台下的注意力只有一份",
+      "text": "左边一句话说结论，右边把理由讲清楚。",
+      "items": [
+        {
+          "title": "结论放左边",
+          "desc": "字大、字少，一眼看完"
+        },
+        {
+          "title": "理由放右边",
+          "desc": "最多 3 条，每条一句"
+        },
+        {
+          "title": "讲不完就拆页",
+          "desc": "宁可多一页，不挤一页"
+        }
+      ],
+      "step": true
+    },
+    {
+      "layout": "section",
+      "title": "它能做什么"
+    },
+    {
+      "layout": "numbers",
+      "title": "开箱就有",
+      "items": [
+        {
+          "value": "17",
+          "label": "个动态场景",
+          "note": "3D 标志棚拍、光带之路、天空展厅、云海……"
+        },
+        {
+          "value": "19",
+          "label": "种版式",
+          "note": "封面、品牌片头、大图横幅、对比、截图、表格……"
+        },
+        {
+          "value": "18",
+          "label": "种转场",
+          "note": "含标志手册的黑白圆转场、镜头移动",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "layout": "media",
+      "title": "电脑截图用浏览器框",
+      "text": "产品界面、官网、后台截图，放进浏览器框里，比直接贴图干净。",
+      "items": [
+        "截图按 16:10 裁就刚好",
+        "地址栏写真实网址更可信"
+      ],
+      "image": "示例素材/手册-电脑.png",
+      "url": "worldline.studio/brand",
+      "frame": "browser",
+      "tilt": true
+    },
+    {
+      "layout": "cards",
+      "title": "放映时用得上的功能",
+      "items": [
+        {
+          "icon": "layers",
+          "title": "分拍出现",
+          "desc": "要点一条条点出来，背景跟着推进"
+        },
+        {
+          "icon": "user",
+          "title": "演讲者视图",
+          "desc": "按 P 打开：备注、下一页、计时"
+        },
+        {
+          "icon": "grid",
+          "title": "总览跳页",
+          "desc": "按 O 看全部页面，点哪页去哪页"
+        },
+        {
+          "icon": "sliders",
+          "title": "自动排版",
+          "desc": "字多了整页缩小，标题太长自动缩字"
+        }
+      ],
+      "style": "stage"
+    },
+    {
+      "layout": "statement",
+      "align": "left",
+      "text": "同一个场景换天色，\n镜头**不切**。",
+      "notes": "前后两页用同一个场景、参数不同，背景不会切，镜头直接滑过去。"
+    },
+    {
+      "layout": "statement",
+      "align": "left",
+      "text": "从白天，\n走到夜里。"
+    },
+    {
+      "layout": "media",
+      "title": "手机截图放进手机框",
+      "text": "小程序、App、视频号主页这类竖屏截图用手机框。",
+      "image": "示例素材/星球-手机.png",
+      "frame": "phone",
+      "side": "left"
+    },
+    {
+      "layout": "media",
+      "frame": "full",
+      "image": "示例素材/夜间门头.jpg",
+      "title": "整页大图",
+      "text": "实拍、案例现场、产品照片，用满屏大图，字放在左下角。"
+    },
+    {
+      "layout": "banner",
+      "image": "示例素材/日间门头.jpg",
+      "kicker": "大图横幅",
+      "title": "产品图在上，关键数字在下",
+      "items": [
+        {
+          "value": "3.6 秒",
+          "label": "官方片头时长",
+          "note": "标志手册第 6 章"
+        },
+        {
+          "value": "0.618",
+          "label": "标志的核心比例"
+        },
+        {
+          "value": "4 色",
+          "label": "品牌只用四种颜色",
+          "hl": true
+        }
+      ]
+    },
+    {
+      "layout": "numbers",
+      "title": "账单式数字：5 个以上自动一行一个",
+      "items": [
+        {
+          "value": "17",
+          "label": "个动态场景",
+          "note": "含 Blender 渲染的 3D 金属标志"
+        },
+        {
+          "value": "19",
+          "label": "种版式"
+        },
+        {
+          "value": "18",
+          "label": "种转场"
+        },
+        {
+          "value": "3 秒",
+          "label": "打包一套 PPT"
+        },
+        {
+          "value": "0",
+          "label": "次额外渲染",
+          "note": "背景全是实时算的",
+          "hl": true
+        }
+      ],
+      "transition": "bands"
+    },
+    {
+      "layout": "section",
+      "title": "怎么用"
+    },
+    {
+      "layout": "steps",
+      "title": "四步出一套路演 PPT",
+      "items": [
+        {
+          "title": "写内容",
+          "desc": "跟 Claude 说讲什么，它写成 内容.json"
+        },
+        {
+          "title": "打包",
+          "desc": "一条命令变成一个 HTML"
+        },
+        {
+          "title": "自检",
+          "desc": "逐页截图，查出画、放不下、字太小"
+        },
+        {
+          "title": "放映",
+          "desc": "双击打开，按 F 全屏",
+          "hl": true
+        }
+      ],
+      "step": "dim"
+    },
+    {
+      "layout": "chart",
+      "type": "bar",
+      "title": "柱状图：每根柱子会长出来",
+      "kicker": "示例数据",
+      "unit": "万",
+      "data": [
+        {
+          "label": "1 月",
+          "value": 12
+        },
+        {
+          "label": "2 月",
+          "value": 18
+        },
+        {
+          "label": "3 月",
+          "value": 26
+        },
+        {
+          "label": "4 月",
+          "value": 41
+        },
+        {
+          "label": "5 月",
+          "value": 63,
+          "hl": true
+        }
+      ],
+      "takeaway": {
+        "value": "5 倍",
+        "text": "高亮最想让人记住的那一根，右边写一句结论。"
+      },
+      "source": "数据为示例，用的时候换成真实数据并写来源"
+    },
+    {
+      "layout": "chart",
+      "type": "line",
+      "title": "折线图：线会一笔画出来",
+      "kicker": "示例数据",
+      "data": [
+        [
+          "W1",
+          3800
+        ],
+        [
+          "W2",
+          4600
+        ],
+        [
+          "W3",
+          5900
+        ],
+        [
+          "W4",
+          7400
+        ],
+        [
+          "W5",
+          10000
+        ]
+      ],
+      "source": "数据为示例"
+    },
+    {
+      "layout": "table",
+      "title": "方案对比表",
+      "kicker": "示例",
+      "columns": [
+        "",
+        "基础版",
+        "标准版",
+        "定制版"
+      ],
+      "hl": 2,
+      "rows": [
+        {
+          "cells": [
+            "价格",
+            "¥ 0",
+            "¥ 299",
+            "面议"
+          ],
+          "big": true
+        },
+        [
+          "动态场景",
+          "3 个",
+          "全部 13 个",
+          "按品牌定做"
+        ],
+        [
+          "自动排版与自检",
+          "✓",
+          "✓",
+          "✓"
+        ],
+        [
+          "演讲者视图",
+          "✗",
+          "✓",
+          "✓"
+        ],
+        [
+          "品牌专属转场",
+          "✗",
+          "✗",
+          "✓"
+        ]
+      ]
+    },
+    {
+      "layout": "points",
+      "title": "写内容时记住三条",
+      "items": [
+        {
+          "icon": "target",
+          "title": "一页只讲一件事",
+          "desc": "讲不完就拆成两页，别往一页里塞"
+        },
+        {
+          "icon": "eye",
+          "title": "字给台下看",
+          "desc": "标题一句话，要点不超过 5 条"
+        },
+        {
+          "icon": "ai",
+          "title": "画面给情绪",
+          "desc": "开场、转折、结尾用大场景，中间用安静背景"
+        }
+      ],
+      "step": true
+    },
+    {
+      "layout": "section",
+      "title": "团队与合作"
+    },
+    {
+      "layout": "team",
+      "title": "团队",
+      "kicker": "示例",
+      "items": [
+        {
+          "name": "成员 A",
+          "role": "内容与运营",
+          "desc": "这里写一句最能说明这个人的经历"
+        },
+        {
+          "name": "成员 B",
+          "role": "设计与剪辑",
+          "desc": "有照片就放 photo，没有就显示首字"
+        },
+        {
+          "name": "成员 C",
+          "role": "技术与交付",
+          "desc": "最多放 4 个人，人多就拆页"
+        }
+      ]
+    },
+    {
+      "layout": "quote",
+      "text": "企业还是那家企业，人还是那个人，进了 AI 的世界，**意义整个翻过来**。",
+      "author": "世界线标志手册",
+      "role": "品牌理念"
+    },
+    {
+      "layout": "logos",
+      "title": "合作伙伴墙",
+      "kicker": "示例",
+      "items": [
+        "合作方 A",
+        "合作方 B",
+        "合作方 C",
+        "合作方 D",
+        "合作方 E",
+        "合作方 F",
+        "合作方 G",
+        "合作方 H"
+      ]
+    },
+    {
+      "layout": "statement",
+      "align": "left",
+      "text": "下一次路演，\n让他们**记住你**。"
+    },
+    {
+      "layout": "end",
+      "title": "谢谢",
+      "subtitle": "世界线工作室",
+      "contact": [
+        {
+          "label": "微信",
+          "value": "【填你的微信号】"
+        },
+        {
+          "label": "邮箱",
+          "value": "【填你的邮箱】"
+        }
+      ]
+    },
+    {
+      "layout": "brand",
+      "text": "线没有变，变的是世界",
+      "notes": "最后停在这一页，留给提问。"
+    }
+  ]
+}
