@@ -114,6 +114,28 @@ def build_latin(chars: str):
     return f"@font-face{{font-family:'DeckLatin';font-weight:100 900;font-style:normal;font-display:block;src:url(data:font/woff2;base64,{b64}) format('woff2')}}"
 
 
+def build_serif(chars: str):
+    """杂志风格：标题用思源宋体（Source Han Serif，OFL），只留用到的字。"""
+    if not HAVE_FT:
+        return ''
+    from fontTools import subset
+    from io import BytesIO
+    from fontTools.ttLib import TTFont
+    chars = ''.join(sorted(set(chars)))
+    out = []
+    for w, name in {500: 'SourceHanSerifSC-Medium.otf', 600: 'SourceHanSerifSC-SemiBold.otf'}.items():
+        f = find_font(name)
+        if not f:
+            print(f'· 没找到字体 {name}，标题会用系统宋体')
+            continue
+        opts = subset.Options(); opts.flavor = 'woff2'; opts.layout_features = ['kern', 'liga', 'palt', 'locl']; opts.name_IDs = []; opts.hinting = False; opts.desubroutinize = True
+        font = TTFont(str(f), lazy=True); ss = subset.Subsetter(options=opts); ss.populate(text=chars); ss.subset(font)
+        buf = BytesIO(); font.flavor = 'woff2'; font.save(buf)
+        b64 = base64.b64encode(buf.getvalue()).decode()
+        out.append(f"@font-face{{font-family:'DeckSerif';font-weight:{w};font-style:normal;font-display:block;src:url(data:font/woff2;base64,{b64}) format('woff2')}}")
+    return '\n'.join(out)
+
+
 def js_json(o):
     return json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
 
@@ -186,8 +208,10 @@ def main():
     if not a.no_font:
         chars = ''.join(walk_strings(deck)) + UI_TEXT + ''.join(chr(c) for c in range(32, 127))
         fonts = build_fonts(chars)
-        if deck.get('style') == 'editorial':
+        if deck.get('style') == 'editorial' or deck.get('layoutStyle') != 'classic':
             fonts += '\n' + build_latin(chars)
+        if deck.get('style', 'magazine') == 'magazine':
+            fonts += '\n' + build_serif(chars)
 
     tpl = (ENGINE / 'template.html').read_text(encoding='utf-8')
     rep = {

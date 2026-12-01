@@ -733,3 +733,98 @@ html,body{background:#E9E9E6}
 /* 数据重点：数字下半截垫金色荧光笔，栏头短横加长 */
 .slide.ed .nm-i.hl::before{background:var(--fg);width:120px;box-shadow:none}
 .slide.ed .nm-i.hl .nm-v .cnt{background:linear-gradient(transparent 60%,#FFEC8A 60%,#FFEC8A 88%,transparent 88%)}
+/* 电影风格 + 刊物排版：章节页右边是 3D 标志，标题让开它 */
+.slide.ed.cine .sc-title{max-width:980px}
+.slide.ed.cine.L-section .sc-line{width:calc(100% - 640px)}
+/* 刊物排版：账单式数字（5 条以上一行一个）不用竖线分栏和栏头短横 */
+.slide.ed.rows .nm-i{border-left:0;padding:calc(14px*var(--k)) 0;border-top:1px solid var(--line)}
+.slide.ed.rows .nm-i:first-child{border-top:1px solid var(--fg)}
+.slide.ed.rows .nm-i::before{display:none}
+.slide.ed.rows .nm-v{font-size:calc(80px*var(--k)*var(--fit));letter-spacing:-.02em}
+.slide.ed.rows .nm-i.hl .nm-l{box-shadow:inset 0 -.32em 0 var(--hl);display:inline;justify-self:start}
+/* 图表、表格：刊物页眉占了上面一截，图和行距收一点，字不被整页缩小 */
+.slide.ed .ch svg{max-height:520px}
+.slide.ed .ch text{font-family:inherit}
+.slide.ed .ch-take b{font-weight:300;letter-spacing:-.03em}
+.slide.ed .tb th,.slide.ed .tb td{padding:calc(18px*var(--k)) 28px}
+.slide.ed .tb tr.big td,.slide.ed .tb tr.big th{font-weight:400}
+.slide.ed .src{font-size:calc(24px*var(--k))!important}
+.slide.ed .ch-take p{font-size:calc(30px*var(--k))!important}
+.slide.ed .ch svg{max-height:470px}
+.slide.ed.rows .nm-v{font-size:calc(92px*var(--k)*var(--fit));font-weight:300}
+.slide.ed.rows .nm-i{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+/* 电影风格：深色世界上的大字加柔和投影，压在太阳、亮海面上也看得清 */
+.slide.ed.w-world.tone-dark .qt-t,.slide.ed.w-world.tone-dark .st-text,.slide.ed.w-world.tone-dark .hd-title,.slide.ed.w-world.tone-dark h3{text-shadow:0 2px 28px rgba(8,9,12,.55),0 1px 3px rgba(8,9,12,.35)!important}
+.slide.ed.cine .sc-title{font-size:calc(108px*var(--fit));max-width:980px}
+
+/* =====================================================================
+   杂志风格（默认，"style":"magazine"）
+   暖米白纸面 + 墨黑；标题思源宋体 SemiBold，正文思源黑体，英文小标签 Jost；
+   页眉粗细双线；章节页是一张纸，上面一个巨大的衬线编号；背景几乎不动，内容页就是一张干净的纸。
+   ===================================================================== */
+.slide.mg.tone-light{--bgc:#F2EFE8;--scr:242,239,232;--fg:#1A1A18;--fg2:rgba(26,26,24,.74);--fg3:rgba(26,26,24,.5);--line:rgba(26,26,24,.18);--panel2:rgba(26,26,24,.04)}
+.slide.mg .hd-title,.slide.mg .cv-title,.slide.mg .sc-title,.slide.mg .sc-no,.slide.mg .st-text,.slide.mg .qt-t,.slide.mg .en-t,.slide.mg .spl-big,.slide.mg .spl-h,.slide.mg h3,.slide.mg h4,.slide.mg .nm-v,.slide.mg .ag-i span,.slide.mg .ag-i b,.slide.mg .ch-take b,.slide.mg .qt::before{font-family:"DeckSerif","Source Han Serif SC","Noto Serif SC","Songti SC",serif}
+.slide.mg .hd-title{font-weight:600;letter-spacing:.02em;font-size:calc(66px*var(--k)*var(--fit))}
+.slide.mg .cv-title{font-weight:600;letter-spacing:.02em;line-height:1.16;font-size:calc(130px*var(--fit))}
+.slide.mg .st-text{font-weight:600;letter-spacing:.02em;line-height:1.26}
+.slide.mg .pt-i h3,.slide.mg .cd-i h3,.slide.mg .sp-i h3,.slide.mg .tm-i h3,.slide.mg .cp-s h3,.slide.mg .spl-h,.slide.mg .spl-p h4,.slide.mg .ag-i span{font-weight:600;letter-spacing:.02em}
+.slide.mg .nm-l{font-weight:500}
+/* 页眉：杂志式粗细双线 */
+.slide.mg .ed-rule{height:5px;background:none;border-top:2px solid var(--fg);border-bottom:1px solid var(--fg);opacity:1}
+.slide.mg .ed-s{font-family:"DeckSerif","Source Han Serif SC",serif;font-weight:600;letter-spacing:.12em;font-size:18px}
+/* 小标签：一根短线，不用方块 */
+.slide.mg .kicker .ln{width:44px;height:1px;transform:scaleX(0);transform-origin:left center}
+.slide.mg.in .kicker .ln{animation:ln 1s var(--ease2) both;animation-delay:var(--d,.1s)}
+/* 封面 */
+.slide.mg .cv-meta{border-top:0;padding-top:0;position:relative}
+.slide.mg .cv-meta::before{content:'';display:block;height:5px;border-top:2px solid var(--fg);border-bottom:1px solid var(--fg);margin-bottom:20px}
+/* 章节：一张纸，左边巨大的衬线编号，一根粗墨线，标题在下面 */
+.slide.mg.L-section .content{justify-content:center;inset:140px 140px 150px 140px}
+.slide.mg .sc-no{font-size:300px;line-height:.86;font-weight:600;letter-spacing:-.02em;color:var(--fg);margin:0 0 40px -8px}
+.slide.mg .sc-no::before{content:none}
+.slide.mg .sc-title{font-size:calc(104px*var(--fit));font-weight:600;letter-spacing:.03em;max-width:1400px}
+.slide.mg .sc-line{height:3px;opacity:1;margin-top:44px}
+.slide.mg .sc-sub{font-size:calc(32px*var(--k))}
+/* 数据：衬线大数字 */
+.slide.mg .nm-v{font-weight:500;letter-spacing:-.01em}
+.slide.mg .nm-i::before{height:3px}
+.slide.mg.rows .nm-v{font-weight:500}
+/* 引用：衬线大引号 */
+.slide.mg .qt::before{opacity:.9;font-weight:600;font-size:260px;margin-bottom:-90px}
+.slide.mg .qt-t{font-weight:600;letter-spacing:.02em;line-height:1.5}
+/* 结尾 */
+.slide.mg .en-t{font-weight:600;letter-spacing:.04em}
+.slide.mg .en-c{border-top:0;padding-top:0}
+.slide.mg .en-c::before{content:'';display:block;height:5px;border-top:2px solid var(--fg);border-bottom:1px solid var(--fg);margin-bottom:26px}
+/* 目录 */
+.slide.mg .ag-i b{font-weight:500;font-size:calc(52px*var(--k));color:var(--fg)}
+
+/* =====================================================================
+   配色主题（"theme"）：杂志、刊物两种风格的纸、墨、荧光笔、强调色都从这里来，主题定义在 deck.js 的 THEMES
+   ===================================================================== */
+.slide.ed:not(.cine).tone-light{--bgc:var(--pp);--fg:var(--pi);--fg2:color-mix(in srgb,var(--pi) 74%,var(--pp));--fg3:color-mix(in srgb,var(--pi) 56%,var(--pp));--line:color-mix(in srgb,var(--pi) 18%,var(--pp));--panel2:color-mix(in srgb,var(--pi) 4%,var(--pp));--scr:var(--pp-rgb);--hlc:var(--pi)}
+.slide.ed:not(.cine).tone-dark{--bgc:var(--pi);--fg:var(--pp);--fg2:color-mix(in srgb,var(--pp) 74%,var(--pi));--fg3:color-mix(in srgb,var(--pp) 56%,var(--pi));--line:color-mix(in srgb,var(--pp) 20%,var(--pi));--scr:var(--pi-rgb);--hlc:var(--mk)}
+.slide.ed:not(.cine).ed-gold{--bgc:var(--accp);--fg:var(--accon);--fg2:color-mix(in srgb,var(--accon) 80%,var(--accp));--fg3:color-mix(in srgb,var(--accon) 62%,var(--accp));--line:color-mix(in srgb,var(--accon) 26%,var(--accp));--hlc:var(--accon)}
+/* 荧光笔：主题的荧光笔色，字用墨（深色主题用纸色） */
+.slide.ed:not(.cine) em{background-image:linear-gradient(var(--mk),var(--mk))!important;color:var(--mkon)!important;-webkit-text-fill-color:var(--mkon)}
+.slide.ed:not(.cine).ed-gold em{background-image:linear-gradient(var(--accon),var(--accon))!important;color:var(--accp)!important;-webkit-text-fill-color:var(--accp);--fg:var(--accp)}
+/* 强调色：重点栏的粗线、小标签的线、流程重点、图表重点、杂志章节编号 */
+.slide.ed:not(.cine) .kicker .ln{background:var(--acc)}
+.slide.ed:not(.cine) .nm-i.hl::before{background:var(--acc)}
+.slide.ed:not(.cine) .nm-i.hl .nm-v .cnt{background:linear-gradient(transparent 60%,var(--mk) 60%,var(--mk) 88%,transparent 88%)}
+.slide.ed:not(.cine) .cp-r{border-top:6px solid var(--acc)!important}
+.slide.ed:not(.cine) .cp-r .cp-lab,.slide.ed:not(.cine) .cp-r li .ic{color:var(--acc)}
+.slide.ed:not(.cine) .cd-i.hl{border-top:6px solid var(--acc)!important}
+.slide.ed:not(.cine) .sp-i.hl .sp-dot,.slide.ed:not(.cine) .sp-i:last-child .sp-dot{background:var(--acc);border-color:var(--acc)}
+.slide.ed:not(.cine) .sp-i.hl h3{box-shadow:inset 0 -.32em 0 var(--mk)}
+.slide.ed:not(.cine) .tb .hl{background:color-mix(in srgb,var(--mk) 42%,transparent)}
+.slide.ed:not(.cine) .tb thead .hl{color:var(--fg)}
+.slide.ed:not(.cine) .tb .yes{color:var(--acc)}
+.slide.ed:not(.cine) .ch .bar.hl{fill:var(--acc)}
+.slide.ed:not(.cine) .ch .hlv{fill:var(--acc)}
+.slide.ed:not(.cine).ed-gold .kicker .ln,.slide.ed:not(.cine).tone-dark .kicker .ln{background:var(--fg)}
+.slide.mg.tone-light .sc-no{color:var(--acc)}
+.slide.mg.tone-light .sc-line{background:var(--acc)}
+/* 深色主题：数字重点不垫荧光笔块（浅字压浅块看不清），改成数字下面一道细荧光线 */
+.slide.th-dark .nm-i.hl .nm-v .cnt{background:linear-gradient(transparent 90%,var(--mk) 90%,var(--mk) 97%,transparent 97%)!important}
+.slide.th-dark .tb .hl{background:color-mix(in srgb,var(--mk) 16%,transparent)!important}

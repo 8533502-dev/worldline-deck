@@ -767,9 +767,8 @@ vec3 scene(vec2 uv, vec2 fc){
 S.folio = { name:'版面', tone:'theme', busy:.02, src:`
 vec3 scene(vec2 uv, vec2 fc){
   float L=uLight, G=step(1.5,uP.w);
-  vec3 gold=pow(vec3(1.,.925,.541),vec3(2.2));
-  vec3 base=mix(uInk*1.18+vec3(.003), uPaper*.985, L);
-  base=mix(base,gold,G);
+  vec3 base=mix(uInk, uPaper*.985, L);
+  base=mix(base,uAcc,G);
   vec3 dc=mix(vec3(.92), uInk, max(L,G));
   float k=uRes.y/1080.;
   float cell=30.*k;
@@ -790,6 +789,31 @@ vec3 scene(vec2 uv, vec2 fc){
   float ln=max(smoothstep(.9*k,0.,gl.x),smoothstep(.9*k,0.,gl.y));
   c=mix(c,dc,ln*.05*uP.x*reg);
   c*=.992+.016*fbm3(uv*1.1+uT*.01);
+  return c;
+}`};
+
+/* 纸页（杂志风格）：暖米白纸面 + 细纸纹；封面、章节、大字页上有一层很淡的等高线，像地图印在纸上，几乎不动。
+   内容页（uP.x = 0）就是一张干净的纸。uP.y 把等高线推到右边让出文字区；uP.w 2 = 金黄整版。深色页变墨黑纸。 */
+S.press = { name:'纸页', tone:'theme', busy:.0, src:`
+vec3 scene(vec2 uv, vec2 fc){
+  float L=uLight, G=step(1.5,uP.w);
+  vec3 base=mix(mix(uInk,uPaper,L),uAcc,G);
+  vec3 lc=mix(vec3(.80),uInk,max(L,G));
+  float gr=vn(fc*.9)*.55+vn(fc*.23)*.45;
+  float fib=vn(fc*vec2(.18,2.4))*vn(fc*vec2(2.2,.16));
+  vec3 c=base*(.988+.018*gr-.012*fib);
+  if(uP.x>0.){
+    vec2 p=uv*1.15+vec2(uT*.004,-uT*.003);
+    float h=fbm(p*1.05+3.1)+.28*uv.y-.12*uv.x;
+    float k=h*15.;
+    float w=fwidth(k);
+    float ln=smoothstep(1.5*w,.4*w,abs(fract(k+.5)-.5));   // 每条等高线约 1px
+    float major=step(abs(mod(floor(k+.5),5.)),.5);
+    vec2 pq=fc/uRes;
+    float reg=mix(1.,smoothstep(.28,.92,pq.x),uP.y);
+    float dk=1.-smoothstep(.04,.3,dot(base,vec3(.2126,.7152,.0722)));   // 深色纸上线更淡
+    c=mix(c,lc,ln*uP.x*reg*mix(.055,.12,major)*mix(1.,.38,dk));
+  }
   return c;
 }`};
 
